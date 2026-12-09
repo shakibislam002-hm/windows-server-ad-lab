@@ -12,6 +12,7 @@ shared folders on the file server.
 | Networking | Planned the IP addresses and configured DNS and DHCP |
 | File services | Created shared folders for groups, individual users and public use |
 | Client support | Joined a Windows 10 PC to the domain and tested access as a regular user |
+| Documentation | Planned the network and Active Directory structure in Microsoft Visio |
 | Virtualization | Ran all four machines in VMware Workstation |
 
 *Individual final project for a college Windows Server course, December 2023. Machine and user names follow
@@ -19,13 +20,11 @@ a Mortal Kombat theme.*
 
 ## Network
 
-```mermaid
-graph TD
-    F["FATALITY<br/>Domain controller, DNS<br/>172.16.0.1"] --- N["VMware virtual network<br/>172.16.0.0/16"]
-    R["REALM<br/>Domain controller, DHCP<br/>172.16.0.2"] --- N
-    A["ARCADE<br/>File server<br/>172.16.0.3"] --- N
-    N --- C["MKWarrior<br/>Windows 10 client<br/>172.16.0.9 from DHCP"]
-```
+I planned the network in Microsoft Visio before building it.
+
+![Visio network diagram showing three servers, switches, a router and the client](diagrams/network-diagram.png)
+
+*Planning diagram. The finished lab ran on a VMware virtual network with no router or internet gateway.*
 
 | Machine | Operating system | Role |
 |---|---|---|
@@ -53,6 +52,8 @@ REALM hands out addresses from 172.16.0.9 to 172.16.0.15. The client received 17
 ### 3. Created users and groups
 
 I created three organizational units, each with one security group and three users.
+
+![Visio diagram of the three organizational units, their groups and users](diagrams/active-directory-diagram.png)
 
 ![Maskedman organizational unit with its group and three users](screenshots/04-ou-maskedman.png)
 
